@@ -1,0 +1,19 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Public Tender Monitor output",
+    "description": "Open government tenders, one item per tender, plus a run summary per portal.",
+    "properties": {
+        "tenders": {
+            "type": "string",
+            "title": "Tenders",
+            "description": "One item per tender with title, buyer, country, deadline, days left, value, currency, CPV codes and link, in the same format for every portal.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "How many tenders each portal delivered and whether any portal failed.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+        }
+    }
+}
