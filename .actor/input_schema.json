@@ -8,7 +8,10 @@
             "type": "array",
             "description": "Return tenders that mention any of these words or phrases (whole word match, any case). Leave empty for everything.",
             "editor": "stringList",
-            "prefill": ["software", "cloud"]
+            "prefill": [
+                "software",
+                "cloud"
+            ]
         },
         "excludeKeywords": {
             "title": "Exclude keywords",
@@ -23,10 +26,22 @@
             "editor": "select",
             "items": {
                 "type": "string",
-                "enum": ["eu-ted", "uk-fts", "za-etenders"],
-                "enumTitles": ["EU: TED (all EU and EEA countries)", "UK: Find a Tender", "South Africa: eTenders"]
+                "enum": [
+                    "eu-ted",
+                    "uk-fts",
+                    "za-etenders"
+                ],
+                "enumTitles": [
+                    "EU: TED (all EU and EEA countries)",
+                    "UK: Find a Tender",
+                    "South Africa: eTenders"
+                ]
             },
-            "default": ["eu-ted", "uk-fts", "za-etenders"]
+            "default": [
+                "eu-ted",
+                "uk-fts",
+                "za-etenders"
+            ]
         },
         "countries": {
             "title": "Countries",
@@ -87,6 +102,12 @@
             "description": "Stop after this many tenders in total.",
             "minimum": 1,
             "default": 500
+        },
+        "failOnError": {
+            "title": "Fail the run if any portal fails",
+            "type": "boolean",
+            "default": false,
+            "description": "Normally a run still succeeds when one portal is down. Turn this on for monitoring, so any portal problem marks the run as failed."
         }
     }
 }

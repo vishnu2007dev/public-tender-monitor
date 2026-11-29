@@ -42,6 +42,7 @@ export interface Input {
     maxItems?: number;
     onlyNew?: boolean;
     monitorName?: string;
+    failOnError?: boolean;
 }
 
 export interface Options {
@@ -57,6 +58,7 @@ export interface Options {
     maxItems: number;
     onlyNew: boolean;
     monitorName: string;
+    failOnError: boolean;
 }
 
 const clean = (list: string[] | undefined) =>
@@ -81,5 +83,6 @@ export function resolveOptions(input: Input): Options {
         maxItems: Math.max(Math.round(input.maxItems ?? 500), 1),
         onlyNew: input.onlyNew ?? false,
         monitorName: (input.monitorName ?? 'default').trim() || 'default',
+        failOnError: input.failOnError ?? false,
     };
 }

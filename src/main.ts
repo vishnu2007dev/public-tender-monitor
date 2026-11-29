@@ -86,8 +86,12 @@ for (const id of opts.sources) {
 await Actor.setValue('OUTPUT', { delivered, sources: summary, onlyNew: opts.onlyNew, finishedAt: new Date().toISOString() });
 
 const attempted = Object.values(summary).filter((s) => !s.status.startsWith('skipped'));
+const anyFailed = attempted.some((s) => s.status === 'failed');
 if (attempted.length && attempted.every((s) => s.status === 'failed')) {
     await Actor.fail('Every selected source failed. See the log for details.');
+} else if (opts.failOnError && anyFailed) {
+    // For scheduled health checks: surface a broken portal as a failed run.
+    await Actor.fail(`A portal failed: ${Object.entries(summary).filter(([, s]) => s.status === 'failed').map(([id]) => id).join(', ')}`);
 } else {
     await Actor.exit(`Done: ${delivered} tenders delivered.`);
 }
