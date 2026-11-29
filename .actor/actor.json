@@ -1,12 +1,16 @@
 {
     "actorSpecification": 1,
     "name": "public-tender-monitor",
-    "title": "Public Tender Monitor: EU, UK and South Africa Government Tenders",
+    "title": "Public Tender Monitor: EU, UK & South Africa Gov Tenders",
     "description": "Open government tenders from EU TED (30+ countries), UK Find a Tender and South Africa eTenders in one clean schema. Keyword, CPV, value and deadline filters. Monitor mode returns only tenders you have not seen yet.",
     "version": "0.1",
     "buildTag": "latest",
-    "meta": { "templateId": "ts-empty" },
+    "meta": {
+        "templateId": "ts-empty"
+    },
     "input": "./input_schema.json",
-    "storages": { "dataset": "./dataset_schema.json" },
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
     "dockerfile": "../Dockerfile"
 }
